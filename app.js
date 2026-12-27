@@ -83,7 +83,7 @@ async function loadSchedule() {
             row.appendChild(createCell(standTime || "Not listed"));
             row.appendChild(createCell(saintgitsTime || "Unclear", "time"));
 
-            const route = routeInfo[destination]?.[operator];
+            const route = routeInfo[destination] && routeInfo[destination][operator];
 
             row.appendChild(
                 createCell(route ? `${route}*` : "Not verified")
