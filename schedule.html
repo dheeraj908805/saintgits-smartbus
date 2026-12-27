@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus Timings | Saintgits SmartBus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="schedule-page">
+
+<header class="schedule-header">
+<a class="back" href="index.html">← <span>Change destination</span></a>
+<div class="header-brand">
+<div class="seal small">SG</div>
+<div>
+<div class="eyebrow">SAINTGITS COLLEGE OF ENGINEERING</div>
+<div class="top-sub">Bus Stop Passenger Information</div>
+</div>
+</div>
+<div class="schedule-tag">SCHEDULED SERVICE</div>
+</header>
+
+<main class="schedule-main">
+<div class="schedule-title">
+<div>
+<div class="eyebrow gold">BUS SERVICES</div>
+<h1 id="destination-title">Loading...</h1>
+<p>Private bus timings • Saintgits Bus Stop</p>
+</div>
+<a class="change" href="index.html">Choose another destination</a>
+</div>
+
+<div class="summary">
+<div><small>DESTINATION</small><b id="summary-destination">-</b></div>
+<div><small>BUSES LISTED</small><b id="summary-count">-</b></div>
+<div><small>INFORMATION TYPE</small><b>Scheduled timings</b></div>
+</div>
+
+<div class="table-tools">
+<div>
+<b>Upcoming bus schedule</b>
+<small>Search by bus operator or time</small>
+</div>
+<input id="search" type="search" placeholder="Search buses..." aria-label="Search bus schedule">
+</div>
+
+<div class="service-list" id="service-list">
+<p>Loading bus schedule...</p>
+</div>
+
+<p class="footnote">
+Note: The times are transcribed from the timetable photograph supplied for this system.
+Route classifications, where shown, are historical references from the Saintgits
+2023–24 handbook and must be confirmed with operators before public use.
+The final Changanacherry entry has an unclear Saintgits time in the photograph.
+AM/PM is not specified on the source chart, so times are displayed as printed.
+Confirm any unclear or changed service with the bus operator.
+</p>
+</main>
+
+<footer>
+<span>SAINTGITS BUS STOP</span>
+<span>SMARTBUS • PASSENGER INFORMATION</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
