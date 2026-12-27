@@ -12,3 +12,42 @@ html {
     animation: none !important;
     transition: none !important;
 }
+/* Lightweight timetable for Raspberry Pi 3 B+ */
+.service-list {
+    display: block;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #173b55;
+    color: #fff;
+    padding: 14px;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #edf0ef;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7f9f8;
+}
+
+tbody tr[hidden] {
+    display: none;
+}
