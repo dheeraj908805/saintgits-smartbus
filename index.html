@@ -1,27 +1,69 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saintgits Bus Stop | SmartBus</title><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c35">
+  <title>SmartBus | Saintgits College</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="landing">
-<div class="topline"><div class="seal">SG</div><div><div class="eyebrow">SAINTGITS COLLEGE OF ENGINEERING</div><div class="top-sub">Passenger Information System</div></div><div class="live"><span></span> INFORMATION DESK</div></div>
-<main class="hero-wrap portrait-layout">
-  <section class="hero-copy">
-    <div class="eyebrow gold">WELCOME TO</div>
-    <h1>Saintgits<br><em>Bus Stop</em></h1>
-    <p class="lead">Your journey starts here.</p>
-    <p class="intro">Find your next bus, check the scheduled departure time and travel with confidence.</p>
-    <div class="rule"></div>
-    <h2>Where would you like to go?</h2>
-    <p class="hint">Please select your destination to view the bus schedule.</p>
-    <div class="destinations">
-      <a class="destination" href="schedule.html?destination=kottayam"><span class="dest-icon">↗</span><span><b>Kottayam</b><small>View buses towards Kottayam</small></span><strong>→</strong></a>
-      <a class="destination" href="schedule.html?destination=changanacherry"><span class="dest-icon">↗</span><span><b>Changanacherry</b><small>View buses towards Changanacherry</small></span><strong>→</strong></a>
-    </div>
-    <div class="notice"><span>i</span> Timings are transcribed from the supplied timetable. Intermediate stops will be shown only when verified for that specific bus service.</div>
-  </section>
-  <aside class="hero-art" aria-label="Illustration of a bus travelling through Kerala"><div class="art-sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><div class="road"></div><div class="bus-art"><div class="bus-sign">KERALA • PUBLIC TRANSPORT</div><div class="bus-windows"><i></i><i></i><i></i><i></i></div><div class="bus-bodyline"></div><div class="bus-wheel wheel-a"></div><div class="bus-wheel wheel-b"></div><div class="bus-front"></div></div><div class="art-caption">CONNECTED JOURNEYS <span>•</span> BETTER COMMUTES</div></aside>
-</main>
-<footer><span>SAINTGITS BUS STOP</span><span>SMARTBUS PASSENGER INFORMATION SYSTEM</span></footer>
-</body></html>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      <span>SAINTGITS <small>SMARTBUS</small></span>
+    </a>
+    <span class="status"><i></i> BUS SCHEDULE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">SAINTGITS COLLEGE OF ENGINEERING</p>
+      <h1>Your journey.<br><span>Made simpler.</span></h1>
+      <p class="hero-copy">Find your bus, check scheduled departures and plan your journey with ease.</p>
+      <div class="hero-tag">SMART TRANSPORT INFORMATION SYSTEM</div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BUS STOP INFORMATION</p>
+          <h2>Select your bus stop</h2>
+        </div>
+      </div>
+
+      <div class="stop-grid">
+        <a class="stop-card" href="schedule.html?destination=kottayam">
+          <span class="stop-number">01</span>
+          <span class="stop-icon">↗</span>
+          <h3>Kottayam</h3>
+          <p>View scheduled buses and timings</p>
+          <span class="card-link">VIEW SCHEDULE →</span>
+        </a>
+
+        <a class="stop-card" href="schedule.html?destination=changanacherry">
+          <span class="stop-number">02</span>
+          <span class="stop-icon">↗</span>
+          <h3>Changanacherry</h3>
+          <p>View scheduled buses and timings</p>
+          <span class="card-link">VIEW SCHEDULE →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon">i</span>
+      <div>
+        <strong>About bus timings</strong>
+        <p>Timings are based on the published schedule. Actual arrival times may vary. This system does not currently provide GPS tracking.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SAINTGITS SMARTBUS</strong>
+    <span>Designed for smarter journeys.</span>
+  </footer>
+</body>
+</html>
