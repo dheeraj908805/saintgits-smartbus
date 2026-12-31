@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071c35">
+<title>Saintgits Bus Stop | SmartBus</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.stop-main{max-width:1000px;margin:auto;padding:36px 20px 60px}
+.stop-hero{background:linear-gradient(120deg,#071c35,#123f77);color:#fff;border-radius:20px;padding:32px}
+.stop-hero .eyebrow{color:#9cc5ff}
+.stop-hero h1{font-size:clamp(30px,5vw,48px);margin:8px 0}
+.stop-hero p{color:#d5e4f7;line-height:1.6}
+.stop-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stop-meta span{font-size:11px;border:1px solid #ffffff55;border-radius:30px;padding:7px 10px;color:#e5efff}
+.data-alert{margin:22px 0;padding:16px;border:1px solid #f0d9a6;background:#fff8e8;border-radius:12px;color:#694b16;line-height:1.6;font-size:13px}
+.stop-section{margin-top:30px}
+.stop-section h2{font-size:22px;margin-bottom:8px}
+.stop-section>p{color:#718096;font-size:13px;line-height:1.6;margin-bottom:16px}
+.service-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4ebf3;border-radius:12px;overflow:hidden;font-size:13px}
+.service-table th,.service-table td{padding:12px;text-align:left;border-bottom:1px solid #edf1f6}
+.service-table th{background:#eef4fc;color:#344b68}
+.source-list{display:grid;gap:10px}
+.source-item{padding:14px;background:#fff;border:1px solid #e4ebf3;border-radius:10px}
+.source-item a{color:#1769e8;font-weight:700;text-decoration:none}
+.source-item p{font-size:12px;color:#718096;margin-top:5px;line-height:1.5}
+@media(max-width:600px){.stop-main{padding:20px 14px 40px}.stop-hero{padding:25px 20px}.service-table{font-size:12px}.service-table th,.service-table td{padding:9px 7px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">S</span><span>SAINTGITS <small>SMARTBUS</small></span></a>
+<a class="status" href="index.html">HOME</a>
+</header>
+<main class="stop-main">
+<section class="stop-hero">
+<p class="eyebrow">QR BUS STOP INFORMATION</p>
+<h1 id="stop-name">Saintgits College</h1>
+<p>Public transport information for the roadside bus stop directly in front of Saintgits College, Pathamuttom.</p>
+<div class="stop-meta"><span>KSRTC research</span><span>Private bus references</span><span>Schedule-based</span></div>
+</section>
+<div class="data-alert"><strong>Data status:</strong> This page is an initial research release. Historical college handbook timings are not confirmed current services. Corridor routes are not shown as stopping at Saintgits unless the stop is explicitly verified. No live GPS tracking or reliable current arrival countdown is available yet.</div>
+<section class="stop-section">
+<h2>Historical private-bus timetable reference</h2>
+<p>These operator names and printed times come from the existing project timetable, which was transcribed from a historical Saintgits handbook. They are displayed for research only, not as today's departures.</p>
+<div id="historical-tables">Loading timetable reference…</div>
+</section>
+<section class="stop-section">
+<h2>Public bus route research</h2>
+<p>These KSRTC routes operate along nearby regional corridors. The available route listings do not establish that they stop at the Saintgits roadside stop, so they are not included in the arrival list.</p>
+<div id="route-research" class="source-list">Loading route sources…</div>
+</section>
+<section class="stop-section">
+<h2>Data and verification</h2>
+<p>SmartBus will only enable countdowns after a current timetable for this exact stop is verified. Source links and verification status are recorded in the project data.</p>
+<a class="card-link" href="transport-data.json">VIEW SMARTBUS DATA →</a>
+</section>
+</main>
+<footer><strong>SAINTGITS SMARTBUS</strong><span>Passenger information, not live tracking.</span></footer>
+<script src="stop.js"></script>
+</body>
+</html>

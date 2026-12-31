@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "installation_stop": {
+    "id": "saintgits-front",
+    "name": "Saintgits College roadside bus stop",
+    "location": "Directly in front of Saintgits College, Pathamuttom, Kerala",
+    "coordinates": null,
+    "qr_path": "/saintgits-smartbus/stop.html?stop=saintgits-front",
+    "verification": "Installation point supplied by project owner. Exact coordinates not independently verified."
+  },
+  "service_categories": [
+    "KSRTC",
+    "private"
+  ],
+  "route_candidates": [
+    {
+      "id": "ksrtc-kottayam-changanassery-thiruvalla",
+      "operator": "KSRTC",
+      "service": "Corridor service",
+      "route": [
+        "Kottayam",
+        "Changanassery",
+        "Thiruvalla",
+        "Chengannur",
+        "Pandalam",
+        "Adoor",
+        "Kottarakkara",
+        "Thiruvananthapuram"
+      ],
+      "saintgits_stop_match": "not_verified",
+      "source_ids": [
+        "kbuses-0640TSRTVM"
+      ]
+    },
+    {
+      "id": "ksrtc-changanassery-kottayam-ettumanoor",
+      "operator": "KSRTC",
+      "service": "Corridor service",
+      "route": [
+        "Changanassery",
+        "Kottayam",
+        "Ettumanoor"
+      ],
+      "saintgits_stop_match": "not_verified",
+      "source_ids": [
+        "kbuses-0305TVMNBR"
+      ]
+    },
+    {
+      "id": "ksrtc-ettumanoor-kottayam-changanassery-thiruvalla",
+      "operator": "KSRTC",
+      "service": "Ordinary service",
+      "route": [
+        "Ettumanoor",
+        "Kottayam Medical College",
+        "Kottayam",
+        "Chingavanam",
+        "Changanassery",
+        "Thiruvalla"
+      ],
+      "saintgits_stop_match": "not_verified",
+      "source_ids": [
+        "kbuses-AC941"
+      ]
+    },
+    {
+      "id": "ksrtc-thiruvalla-changanassery-kottayam-ettumanoor",
+      "operator": "KSRTC",
+      "service": "Super Fast corridor service",
+      "route": [
+        "Thiruvalla",
+        "Changanassery",
+        "Kottayam",
+        "Ettumanoor"
+      ],
+      "saintgits_stop_match": "not_verified",
+      "source_ids": [
+        "kbuses-1605TVMMVP"
+      ]
+    }
+  ],
+  "historical_private_operators": [
+    "Thandapra",
+    "St Mary",
+    "Crystal",
+    "KBC",
+    "Benny",
+    "Orient",
+    "Rising Sun",
+    "Bestin",
+    "Johnson"
+  ],
+  "data_rules": {
+    "show_countdown": false,
+    "reason": "No current verified stop-specific public timetable or live vehicle feed is available. Historical Saintgits timetable times must not be presented as current arrivals.",
+    "show_as_current_service": false
+  },
+  "sources": [
+    {
+      "id": "saintgits-transport",
+      "publisher": "Saintgits Group of Institutions",
+      "title": "Transportation",
+      "url": "https://saintgits.org/resources/transportation/",
+      "supports": "College transport coverage to major centres and 18 college buses; not a public-bus timetable."
+    },
+    {
+      "id": "saintgits-handbook-2021-22",
+      "publisher": "Saintgits Group of Institutions",
+      "title": "Handbook 2021-22, private bus timings",
+      "url": "https://fliphtml5.com/iynas/zxqv/Saintgits_College_of_Engineering_-_Handbook_2021-22/165/",
+      "supports": "Historical private operator names and timings at Saintgits. Not current confirmation."
+    },
+    {
+      "id": "kbuses-0640TSRTVM",
+      "publisher": "KBuses",
+      "title": "KSRTC Thrissur-Trivandrum Super Fast route",
+      "url": "https://www.kbuses.in/v3/travelmin/bus/0640TSRTVM/route/268/from/KOTTAYAM/to/THIRUVALLA",
+      "supports": "Kottayam-Changanassery-Thiruvalla corridor; Saintgits stop not listed."
+    },
+    {
+      "id": "kbuses-0305TVMNBR",
+      "publisher": "KBuses",
+      "title": "KSRTC Trivandrum-Nilambur Super Fast route",
+      "url": "https://www.kbuses.in/v3/travelmin/bus/0305TVMNBR/route/704/from/CHANGANASSERY/to/ETTUMANOOR",
+      "supports": "Changanassery-Kottayam-Ettumanoor corridor; Saintgits stop not listed."
+    },
+    {
+      "id": "kbuses-AC941",
+      "publisher": "KBuses",
+      "title": "KSRTC Ettumanoor-Thiruvalla Ordinary route",
+      "url": "https://www.kbuses.in/v3/travelmin/bus/AC941/route/941/from/ETTUMANOOR/to/THIRUVALLA",
+      "supports": "Route via Kottayam and Chingavanam; Saintgits stop not listed."
+    },
+    {
+      "id": "kbuses-1605TVMMVP",
+      "publisher": "KBuses",
+      "title": "KSRTC Thiruvalla-Muvattupuzha Super Fast route",
+      "url": "https://www.kbuses.in/v3/travelmin/bus/1605TVMMVP/route/771/from/Thiruvalla/to/Ettumanoor",
+      "supports": "Thiruvalla-Changanassery-Kottayam-Ettumanoor corridor; Saintgits stop not listed."
+    }
+  ]
+}
