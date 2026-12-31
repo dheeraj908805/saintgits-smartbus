@@ -3,3 +3,47 @@
 
 /* Bus service cards and route timelines */
 .service-list{display:grid;gap:13px}.service-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;box-shadow:0 4px 15px #17364b08}.service-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.service-number{font-size:9px;letter-spacing:1.4px;color:var(--muted);font-weight:800}.service-top h2{margin:5px 0 0;color:var(--navy);font-size:20px}.departure{text-align:right;display:grid;gap:3px}.departure small{font-size:9px;letter-spacing:1px;color:var(--muted);font-weight:800}.departure strong{font-size:25px;color:var(--green);font-variant-numeric:tabular-nums}.service-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #edf0ef;margin-top:14px;padding-top:11px;font-size:11px;color:var(--muted)}.service-meta b{color:var(--ink)}.scheduled-pill{padding:5px 8px;background:#edf5f0;color:#34765b;border-radius:20px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}.route-details{margin-top:13px;border-top:1px solid #edf0ef;padding-top:11px}.route-details summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--navy);font-size:12px;font-weight:700;list-style:none}.route-details summary::-webkit-details-marker{display:none}.route-details summary:after{content:'+';font-size:20px;color:var(--green)}.route-details[open] summary:after{content:'−'}.route-details summary b{margin-left:auto;color:var(--green);text-align:right}.route-status{margin:12px 0 8px;padding:9px 11px;background:#fff8e9;border-left:3px solid var(--gold);font-size:10px;line-height:1.5;color:#76613a}.route-timeline{list-style:none;margin:10px 0 4px;padding:0 0 0 8px}.route-timeline li{position:relative;display:flex;align-items:center;gap:11px;min-height:34px;padding:5px 0 5px 18px;border-left:2px solid #d9e6df;font-size:12px;color:#405461}.route-timeline li:last-child{border-left-color:transparent}.route-dot{position:absolute;left:-6px;width:10px;height:10px;border-radius:50%;background:#7aa58f;border:2px solid white;box-shadow:0 0 0 1px #7aa58f}.route-endpoint .route-dot{background:var(--gold);box-shadow:0 0 0 1px var(--gold)}.route-timeline small{margin-left:auto;color:#89958f;font-size:8px;letter-spacing:1px;font-weight:800}.route-unavailable{margin-top:12px;padding:10px 12px;background:#f5f6f6;color:#78848a;font-size:10px;border-radius:5px}.service-card[hidden]{display:none}@media(max-width:520px){.service-card{padding:15px}.service-top h2{font-size:18px}.departure strong{font-size:22px}.route-details summary{align-items:flex-start;flex-wrap:wrap}.route-details summary b{width:100%;margin-left:0;text-align:left}}
+
+/* Original Saintgits theme: schedule page polish */
+.schedule-page{background:#f5f3ed}
+.schedule-header{background:#fffdf8;border-bottom:1px solid #e8e0d0}
+.schedule-main{max-width:1160px;padding-top:42px}
+.schedule-title{padding:25px 28px;background:linear-gradient(115deg,#fffdf7,#edf3ed);border:1px solid #e4e7dc;border-radius:10px}
+.schedule-title h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,4vw,48px);letter-spacing:-1px;color:#183b36;margin:9px 0}
+.schedule-title p{font-size:13px;color:#718078}
+.change{border-color:#d9d5c7;background:#fffdf8;color:#315d4d}
+.change:hover{border-color:#c89b48;background:#fff}
+.summary{margin:18px 0 26px;background:#fffdf8;border-color:#e5e1d6;box-shadow:0 5px 18px #263d2c08}
+.summary div{padding:18px 21px}
+.summary small{color:#8c8b7d}
+.summary b{color:#23483e}
+.table-tools{margin:0 0 13px;padding:0 2px}
+.table-tools b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#183b36}
+.table-tools small{color:#7b857b}
+input[type=search]{background:#fffdf8;border-color:#dedbcc;border-radius:7px}
+.table-wrap{border-color:#e5e1d6;border-radius:9px;box-shadow:0 8px 24px #263d2c0a}
+table{font-size:13px}
+th{background:#244d43;padding:15px 17px;letter-spacing:.8px}
+th:last-child{background:#315f50}
+td{padding:13px 17px;color:#58665e;border-bottom-color:#efede5}
+tbody tr:nth-child(even){background:#fbfaf6}
+tbody tr:hover{background:#f0f5ef}
+.number{color:#9b9a8c}
+.operator{color:#23483e}
+.time{color:#39785b}
+.footnote{padding:14px 16px;background:#fffaf0;border:1px solid #eee3c9;border-radius:7px;color:#786e58}
+.schedule-page footer{background:#183b36}
+@media(max-width:650px){
+.schedule-header{height:auto;min-height:76px;padding:13px 16px;gap:10px}
+.header-brand{gap:9px}
+.header-brand .top-sub{font-size:10px}
+.schedule-main{padding:22px 13px 42px}
+.schedule-title{padding:20px 17px}
+.schedule-title h1{font-size:34px}
+.change{font-size:10px;padding:10px 11px}
+.summary{margin:13px 0 22px}
+.summary div{padding:13px 15px}
+.table-wrap{overflow-x:auto}
+table{min-width:620px}
+th,td{padding:11px 12px}
+}
