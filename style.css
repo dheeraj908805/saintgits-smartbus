@@ -1,69 +1,308 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071c35">
-  <title>SmartBus | Saintgits College</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">S</span>
-      <span>SAINTGITS <small>SMARTBUS</small></span>
-    </a>
-    <span class="status"><i></i> BUS SCHEDULE</span>
-  </header>
+:root {
+  --navy: #071c35;
+  --blue: #1769e8;
+  --light-blue: #eaf2ff;
+  --text: #172b45;
+  --muted: #718096;
+  --white: #ffffff;
+  --background: #f5f8fc;
+}
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">SAINTGITS COLLEGE OF ENGINEERING</p>
-      <h1>Your journey.<br><span>Made simpler.</span></h1>
-      <p class="hero-copy">Find your bus, check scheduled departures and plan your journey with ease.</p>
-      <div class="hero-tag">SMART TRANSPORT INFORMATION SYSTEM</div>
-    </section>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    <section class="section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">BUS STOP INFORMATION</p>
-          <h2>Select your bus stop</h2>
-        </div>
-      </div>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
 
-      <div class="stop-grid">
-        <a class="stop-card" href="schedule.html?destination=kottayam">
-          <span class="stop-number">01</span>
-          <span class="stop-icon">↗</span>
-          <h3>Kottayam</h3>
-          <p>View scheduled buses and timings</p>
-          <span class="card-link">VIEW SCHEDULE →</span>
-        </a>
+.topbar {
+  height: 76px;
+  padding: 0 8%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+}
 
-        <a class="stop-card" href="schedule.html?destination=changanacherry">
-          <span class="stop-number">02</span>
-          <span class="stop-icon">↗</span>
-          <h3>Changanacherry</h3>
-          <p>View scheduled buses and timings</p>
-          <span class="card-link">VIEW SCHEDULE →</span>
-        </a>
-      </div>
-    </section>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
 
-    <section class="notice">
-      <span class="notice-icon">i</span>
-      <div>
-        <strong>About bus timings</strong>
-        <p>Timings are based on the published schedule. Actual arrival times may vary. This system does not currently provide GPS tracking.</p>
-      </div>
-    </section>
-  </main>
+.brand small {
+  display: block;
+  color: #83b5ff;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
 
-  <footer>
-    <strong>SAINTGITS SMARTBUS</strong>
-    <span>Designed for smarter journeys.</span>
-  </footer>
-</body>
-</html>
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.status {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #c6d8ef;
+}
+
+.status i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #40d99b;
+  margin-right: 8px;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 55px 25px 70px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #071c35, #123f77);
+  color: white;
+  border-radius: 22px;
+  padding: 65px 7%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 50%;
+  right: -60px;
+  top: -110px;
+  box-shadow: 0 0 0 35px rgba(255,255,255,0.035),
+              0 0 0 75px rgba(255,255,255,0.025);
+}
+
+.eyebrow {
+  color: #4388f5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.hero .eyebrow {
+  color: #91bdff;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #70aaff;
+}
+
+.hero-copy {
+  max-width: 440px;
+  color: #d0ddef;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-tag {
+  display: inline-block;
+  margin-top: 32px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 6px;
+  padding: 11px 14px;
+  color: #d8e7ff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.section {
+  margin-top: 65px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  letter-spacing: -0.7px;
+}
+
+.stop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stop-card {
+  position: relative;
+  display: block;
+  background: white;
+  padding: 30px;
+  border: 1px solid #e6edf6;
+  border-radius: 16px;
+  color: var(--text);
+  text-decoration: none;
+  min-height: 220px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(16, 49, 91, 0.09);
+}
+
+.stop-number {
+  font-size: 12px;
+  font-weight: 800;
+  color: #9aabc0;
+  letter-spacing: 1px;
+}
+
+.stop-icon {
+  position: absolute;
+  right: 28px;
+  top: 24px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-size: 22px;
+}
+
+.stop-card h3 {
+  font-size: 25px;
+  margin-top: 25px;
+}
+
+.stop-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 23px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.notice {
+  margin-top: 35px;
+  padding: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #edf4ff;
+  border: 1px solid #dceaff;
+  border-radius: 13px;
+}
+
+.notice-icon {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d5e6ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.notice strong {
+  font-size: 13px;
+}
+
+.notice p {
+  margin-top: 6px;
+  color: #60748e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+footer span {
+  color: #a9bfd9;
+  letter-spacing: 0;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    padding: 0 20px;
+    height: 68px;
+  }
+
+  main {
+    padding: 25px 15px 45px;
+  }
+
+  .hero {
+    padding: 45px 25px;
+    border-radius: 16px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .stop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    margin-top: 45px;
+  }
+
+  footer {
+    padding: 24px 20px;
+  }
+}
