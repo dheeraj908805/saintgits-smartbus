@@ -1,12 +1,33 @@
 const routeInfo = {
     kottayam: {
-        "St Mary": "Via Mandiram",
-        "Benny": "Via Mandiram",
-        "Bestin": "Via Mandiram",
-        "Crystal": "Via Parakkulam",
-        "Rising Sun": "Via Parakkulam",
-        "Thandapra": "Via Parakkulam",
-        "Orient": "Via Parakkulam, Kollad and Kanjikuzhy"
+        "St Mary": {
+            name: "Via Mandiram",
+            stops: ["Saintgits", "Mandiram (route landmark)", "Kottayam"]
+        },
+        "Benny": {
+            name: "Via Mandiram",
+            stops: ["Saintgits", "Mandiram (route landmark)", "Kottayam"]
+        },
+        "Bestin": {
+            name: "Via Mandiram",
+            stops: ["Saintgits", "Mandiram (route landmark)", "Kottayam"]
+        },
+        "Crystal": {
+            name: "Via Parakkulam",
+            stops: ["Saintgits", "Parakkulam (route landmark)", "Kottayam"]
+        },
+        "Rising Sun": {
+            name: "Via Parakkulam",
+            stops: ["Saintgits", "Parakkulam (route landmark)", "Kottayam"]
+        },
+        "Thandapra": {
+            name: "Via Parakkulam",
+            stops: ["Saintgits", "Parakkulam (route landmark)", "Kottayam"]
+        },
+        "Orient": {
+            name: "Via Parakkulam, Kollad and Kanjikuzhy",
+            stops: ["Saintgits", "Parakkulam", "Kollad", "Kanjikuzhy", "Kottayam"]
+        }
     }
 };
 
@@ -19,17 +40,85 @@ const summaryCount = document.getElementById("summary-count");
 const serviceList = document.getElementById("service-list");
 const search = document.getElementById("search");
 
-function createCell(text, className = "") {
-    const cell = document.createElement("td");
-    cell.textContent = text;
-    if (className) cell.className = className;
-    return cell;
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function renderBus(bus, index, standLabel, routes) {
+    const [operator, standTime, saintgitsTime] = bus;
+    const route = routes[operator];
+
+    let routeHTML = "";
+
+    if (route) {
+        const stopsHTML = route.stops.map((stop, i) => `
+            <li class="${i === 0 || i === route.stops.length - 1 ? "route-endpoint" : ""}">
+                <span class="route-dot"></span>
+                <span>${escapeHTML(stop)}</span>
+                ${i === 0 ? "<small>START</small>" :
+                  i === route.stops.length - 1 ? "<small>DESTINATION</small>" : ""}
+            </li>
+        `).join("");
+
+        routeHTML = `
+            <details class="route-details">
+                <summary>
+                    <span>View route</span>
+                    <b>${escapeHTML(route.name)}</b>
+                </summary>
+                <div class="route-status">
+                    Historical route classification, verify current service.
+                    This route reference is from the Saintgits 2023–24 handbook,
+                    not a live confirmation.
+                </div>
+                <ol class="route-timeline">${stopsHTML}</ol>
+            </details>
+        `;
+    } else {
+        routeHTML = `
+            <div class="route-unavailable">
+                Individual intermediate stops have not been verified for this service.
+            </div>
+        `;
+    }
+
+    const card = document.createElement("article");
+    card.className = "service-card";
+    card.dataset.search = `${operator} ${standTime} ${saintgitsTime}`.toLowerCase();
+
+    card.innerHTML = `
+        <div class="service-top">
+            <div>
+                <span class="service-number">SERVICE ${String(index + 1).padStart(2, "0")}</span>
+                <h2>${escapeHTML(operator)}</h2>
+            </div>
+            <div class="departure">
+                <small>AT SAINTGITS</small>
+                <strong>${escapeHTML(saintgitsTime)}</strong>
+            </div>
+        </div>
+        <div class="service-meta">
+            <span>${escapeHTML(standLabel)}:
+                <b>${standTime ? escapeHTML(standTime) : "Not listed"}</b>
+            </span>
+            <span class="scheduled-pill">Scheduled</span>
+        </div>
+        ${routeHTML}
+    `;
+
+    return card;
 }
 
 async function loadSchedule() {
     if (!["kottayam", "changanacherry"].includes(destination)) {
         title.textContent = "Destination not found";
-        serviceList.textContent = "Please select a valid destination.";
+        serviceList.textContent = "Please return and select a valid destination.";
         return;
     }
 
@@ -37,14 +126,14 @@ async function loadSchedule() {
         const response = await fetch("buses.json");
 
         if (!response.ok) {
-            throw new Error("Timetable unavailable");
+            throw new Error("Could not load timetable data.");
         }
 
         const schedules = await response.json();
         const schedule = schedules[destination];
 
         if (!schedule) {
-            throw new Error("Destination data unavailable");
+            throw new Error("Destination data is unavailable.");
         }
 
         document.title = `${schedule.label} Bus Timings | Saintgits`;
@@ -52,65 +141,32 @@ async function loadSchedule() {
         summaryDestination.textContent = schedule.label;
         summaryCount.textContent = `${schedule.buses.length} services`;
 
-        const wrapper = document.createElement("div");
-        wrapper.className = "table-wrap";
-
-        const table = document.createElement("table");
-        table.innerHTML = `
-            <thead>
-                <tr>
-                    <th>No.</th>
-                    <th>Bus operator</th>
-                    <th>${schedule.stand_label}</th>
-                    <th>At Saintgits</th>
-                    <th>Route reference</th>
-                </tr>
-            </thead>
-        `;
-
-        const tbody = document.createElement("tbody");
-        const fragment = document.createDocumentFragment();
+        serviceList.innerHTML = "";
 
         schedule.buses.forEach((bus, index) => {
-            const [operator, standTime, saintgitsTime] = bus;
-            const row = document.createElement("tr");
-
-            row.dataset.search =
-                `${operator} ${standTime} ${saintgitsTime}`.toLowerCase();
-
-            row.appendChild(createCell(String(index + 1), "number"));
-            row.appendChild(createCell(operator, "operator"));
-            row.appendChild(createCell(standTime || "Not listed"));
-            row.appendChild(createCell(saintgitsTime || "Unclear", "time"));
-
-            const route = routeInfo[destination] && routeInfo[destination][operator];
-
-            row.appendChild(
-                createCell(route ? `${route}*` : "Not verified")
+            serviceList.appendChild(
+                renderBus(
+                    bus,
+                    index,
+                    schedule.stand_label,
+                    routeInfo[destination] || {}
+                )
             );
-
-            fragment.appendChild(row);
         });
 
-        tbody.appendChild(fragment);
-        table.appendChild(tbody);
-        wrapper.appendChild(table);
-
-        serviceList.replaceChildren(wrapper);
-
-        search.oninput = () => {
+        search.addEventListener("input", () => {
             const query = search.value.toLowerCase().trim();
 
-            tbody.querySelectorAll("tr").forEach(row => {
-                row.hidden = !row.dataset.search.includes(query);
+            document.querySelectorAll(".service-card").forEach(card => {
+                card.hidden = !card.dataset.search.includes(query);
             });
-        };
+        });
 
     } catch (error) {
         console.error(error);
         title.textContent = "Unable to load bus schedule";
         serviceList.textContent =
-            "Please check your internet connection and reload.";
+            "Please check your internet connection and reload the page.";
     }
 }
 
